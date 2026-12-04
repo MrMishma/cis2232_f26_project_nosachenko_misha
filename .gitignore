@@ -28,3 +28,16 @@ target/
 
 # IntelliJ personal workspace settings
 .idea/workspace.xml
+
+# Maven build output
+target/
+
+# IntelliJ personal workspace settings
+.idea/workspace.xml
+
+# IntelliJ project files
+.idea/
+*.iml
+
+# Mac Finder files
+.DS_Store
