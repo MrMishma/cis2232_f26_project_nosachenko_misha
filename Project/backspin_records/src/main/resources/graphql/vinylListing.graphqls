@@ -1,0 +1,36 @@
+# A vinyl listing as GraphQL returns it
+type VinylListing {
+    id: Int
+    recordName: String
+    sellerName: String
+    releaseYear: Int
+    vinylGenre: String
+    vinylColour: String
+    recordSize: String
+    vinylIsSealed: Boolean
+    vinylPrice: Float
+    createdDateTime: String
+}
+
+# What a client sends to add a listing (price and date are calculated)
+input VinylListingInput {
+    recordName: String!
+    sellerName: String!
+    releaseYear: Int!
+    vinylGenre: String!
+    vinylColour: String!
+    recordSize: String!
+    vinylIsSealed: Boolean!
+}
+
+# View
+type Query {
+    listings: [VinylListing!]!
+    listingById(id: Int!): VinylListing
+    listingsBySeller(sellerName: String!): [VinylListing!]!
+}
+
+# Add
+type Mutation {
+    createListing(input: VinylListingInput!): VinylListing
+}
