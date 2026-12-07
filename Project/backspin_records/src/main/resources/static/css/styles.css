@@ -193,7 +193,13 @@ body,p,strong,th{
 }
 
 .navbar-item:hover{
-    /*    background-color: var(--main-color-primary) !important;*/
+    background-color: var(--main-color-neutral) !important;
+    color: var(--main-color-text) !important;
+}
+
+/*Make the phone menu button visible on the dark bar*/
+.navbar-burger{
+    color: var(--main-color-text) !important;
 }
 
 /*overriding the hover*/
