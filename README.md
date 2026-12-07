@@ -181,3 +181,16 @@ Before testing, run createDatabase.sql to load the 8 sample listings.
 * POST with a blank record name, release year 1900 and genre Banana - 400 with three error messages
 * DELETE the listing added above - 204, then DELETE it again - 404
 * GET the secured service with no token - 401, then with a valid token - 200
+
+## Assignment 4 - External API ##
+
+* Other > Album Lookup searches for albums using the iTunes Search API (no key is needed).
+* API:  iTunes Search API (https://itunes.apple.com/search?entity=album&country=CA&limit=10&term=kind+of+blue)
+* The JSON results are converted to Album objects in AlbumController and shown in a table.
+
+**Test data:**
+* Search for kind of blue - Miles Davis, 1959, Jazz
+* Search for AC/DC - shows AC/DC albums
+* Search for zzqqxxyyvvkk - "No albums found."
+* Leave the search blank - "Please enter an album or artist"
+* Turn off the internet and search - "The album service is not available. Please try again later."
