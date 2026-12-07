@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Album Lookup</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container my-4">
+    <h2 class="mb-3 text-center title">Album Lookup</h2>
+
+    <h2 class="mb-3 text-center error" th:if="${not #strings.isEmpty(messageError)}" th:text="${messageError}">Error</h2>
+
+    <form th:action="@{/album/submit}" method="get" class="text-center mb-4">
+        <label for="searchText">Album or artist</label>
+        <input type="text" id="searchText" name="searchText" th:value="${searchText}"/>
+        <button type="submit">Search</button>
+    </form>
+
+    <table class="table table-striped align-middle" th:if="${not #lists.isEmpty(albums)}">
+        <thead class="table-dark">
+        <tr>
+            <th>Cover</th>
+            <th>Album</th>
+            <th>Artist</th>
+            <th>Year</th>
+            <th>Genre</th>
+            <th>Tracks</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="current : ${albums}">
+            <td><img th:src="${current.artworkUrl}" alt="Album cover" width="100" height="100"/></td>
+            <td th:text="${current.albumName}"></td>
+            <td th:text="${current.artistName}"></td>
+            <td th:text="${current.releaseYear}"></td>
+            <td th:text="${current.genre}"></td>
+            <td th:text="${current.trackCount}"></td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p class="text-center" th:if="${albums != null and #lists.isEmpty(albums)}">No albums found.</p>
+</div>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>
