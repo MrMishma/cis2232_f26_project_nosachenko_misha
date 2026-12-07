@@ -141,3 +141,43 @@ Validation:
 
 Reports:
 * After adding a listing, the Seller Name Report finds it (JPA and the JDBC report use the same table)
+
+
+## Sprint 4 - REST API ##
+
+**REST services** (base path: /api/VinylListingService/v1/listings)
+* GET /listings - get all listings (200, or 204 if there are none)
+* GET /listings/{id} - get one listing (200, or 404 if not found)
+* POST /listings - add a listing (201, or 400 with error messages if the data is invalid)
+* DELETE /listings/{id} - delete a listing (204, or 404 if not found)
+* The price and created date are set by the application.  The validation rules are the same as Sprint 3.
+
+**Secured service (OAuth)**
+* GET /apisecure/VinylListingService/v1/listings
+* Requires a valid Google id_token sent as a Bearer token (200).  A missing or invalid token returns 401.
+* To get a token, use https://developers.google.com/oauthplayground with the scopes: openid email profile
+
+**GraphQL** (http://localhost:8080/graphiql)
+* Queries:  listings, listingById, listingsBySeller
+* Mutation:  createListing
+
+**Swagger**
+* http://localhost:8080/swagger-ui/index.html
+
+**Client application**
+* Project/clients_that_use_web_services/backspin_rest_client
+* Start Backspin Records first, then run Controller.  The menu can view, find, add and delete listings.
+
+**Unit tests**
+* VinylListingServiceTest has 4 tests:  valid post, invalid post, get with a missing id, and delete
+
+**Test data:**
+
+Before testing, run createDatabase.sql to load the 8 sample listings.
+
+* GET /listings/1 - 200, Kind of Blue, $92.00
+* GET /listings/999 - 404
+* POST a Rock, Red, Twelve-inch, Sealed record - 201, price is $138.00
+* POST with a blank record name, release year 1900 and genre Banana - 400 with three error messages
+* DELETE the listing added above - 204, then DELETE it again - 404
+* GET the secured service with no token - 401, then with a valid token - 200
