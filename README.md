@@ -145,7 +145,7 @@ Reports:
 
 ## Sprint 4 - REST API ##
 
-**REST services** (base path: /api/VinylListingService/v1/listings)
+**REST services** (base path: /api/VinylListingService/v1)
 * GET /listings - get all listings (200, or 204 if there are none)
 * GET /listings/{id} - get one listing (200, or 404 if not found)
 * POST /listings - add a listing (201, or 400 with error messages if the data is invalid)
