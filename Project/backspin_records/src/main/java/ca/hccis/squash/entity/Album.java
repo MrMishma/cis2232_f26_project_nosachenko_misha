@@ -64,4 +64,15 @@ public class Album {
     public void setArtworkUrl(String artworkUrl) {
         this.artworkUrl = artworkUrl;
     }
+
+
+    @Override
+    public String toString() {
+        return "Album: " + albumName
+                + " | Artist: " + artistName
+                + " | Year: " + releaseYear
+                + " | Genre: " + genre
+                + " | Tracks: " + trackCount
+                + " | Cover: " + artworkUrl;
+    }
 }
