@@ -83,6 +83,9 @@ public class AlbumController {
                 album.setReleaseYear(releaseDate.substring(0, 4));
             }
             albums.add(album);
+
+            //Show the attributes from the web service in the console
+            System.out.println(album);
         }
         return albums;
     }
