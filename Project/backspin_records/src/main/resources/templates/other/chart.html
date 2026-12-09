@@ -18,6 +18,15 @@
 <script th:inline="javascript">
     const listings = [[${listings}]];
 
+    //Colour associated with each genre
+    const genreColours = {
+        Country: '#A0662B',    //Leather brown
+        Pop: '#E0559B',        //Hot pink
+        Rock: '#C0392B',       //Red
+        Jazz: '#6C4F9E',       //Smoky purple
+        Electronic: '#17A2B8'  //Neon teal
+    };
+
     //Count the listings in each genre
     const countByGenre = listings.reduce((counts, item) => {
         counts[item.vinylGenre] = (counts[item.vinylGenre] || 0) + 1;
@@ -31,14 +40,17 @@
             datasets: [{
                 label: 'Listings by genre',
                 data: Object.values(countByGenre),
-                backgroundColor: '#3A6EA5',
+                backgroundColor: Object.keys(countByGenre).map(genre => genreColours[genre]),
                 borderColor: '#141B2D',
                 borderWidth: 1
             }]
         },
         options: {
             maintainAspectRatio: false,
-            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, ticks: { precision: 0 }, title: { display: true, text: 'Number of listings' } }
+            }
         }
     });
 </script>

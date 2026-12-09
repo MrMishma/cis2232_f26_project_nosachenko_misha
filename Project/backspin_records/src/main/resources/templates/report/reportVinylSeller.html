@@ -59,6 +59,15 @@
     <script th:inline="javascript" th:if="${not #lists.isEmpty(reportInput.vinylListings)}">
         const listings = [[${reportInput.vinylListings}]];
 
+        //Colour associated with each genre
+        const genreColours = {
+            Country: '#A0662B',    //Leather brown
+            Pop: '#E0559B',        //Hot pink
+            Rock: '#C0392B',       //Red
+            Jazz: '#6C4F9E',       //Smoky purple
+            Electronic: '#17A2B8'  //Neon teal
+        };
+
         //Add up the price of the listings for each genre
         const totalsByGenre = listings.reduce((totals, item) => {
             totals[item.vinylGenre] = (totals[item.vinylGenre] || 0) + item.vinylPrice;
@@ -72,14 +81,17 @@
                 datasets: [{
                     label: 'Total listing value ($)',
                     data: Object.values(totalsByGenre),
-                    backgroundColor: '#3A6EA5',
+                    backgroundColor: Object.keys(totalsByGenre).map(genre => genreColours[genre]),
                     borderColor: '#141B2D',
                     borderWidth: 1
                 }]
             },
             options: {
                 maintainAspectRatio: false,
-                scales: { y: { beginAtZero: true } }
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, title: { display: true, text: 'Total listing value ($)' } }
+                }
             }
         });
     </script>
