@@ -1,6 +1,7 @@
 package ca.hccis.squash.rest;
 
 import ca.hccis.squash.bo.VinylListingBO;
+import ca.hccis.squash.bo.VinylListingValidationBO;
 import ca.hccis.squash.jpa.entity.VinylListing;
 import ca.hccis.squash.repositories.VinylListingRepository;
 import ca.hccis.squash.util.CisUtility;
@@ -75,6 +76,11 @@ public class VinylListingService {
     @PostMapping
     public ResponseEntity<?> create(@Valid @RequestBody VinylListing vinylListing,
                                     BindingResult bindingResult) {
+        //Business rules that Spring validation can't check
+        for (String error : VinylListingValidationBO.validate(vinylListing)) {
+            bindingResult.rejectValue("releaseYear", "business.releaseYear", error);
+        }
+
         if (bindingResult.hasErrors()) {
             List<String> errors = new ArrayList<>();
             for (FieldError error : bindingResult.getFieldErrors()) {

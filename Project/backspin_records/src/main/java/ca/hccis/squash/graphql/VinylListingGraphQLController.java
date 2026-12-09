@@ -1,6 +1,7 @@
 package ca.hccis.squash.graphql;
 
 import ca.hccis.squash.bo.VinylListingBO;
+import ca.hccis.squash.bo.VinylListingValidationBO;
 import ca.hccis.squash.jpa.entity.VinylListing;
 import ca.hccis.squash.repositories.VinylListingRepository;
 import ca.hccis.squash.util.CisUtility;
@@ -61,12 +62,18 @@ public class VinylListingGraphQLController {
         VinylListing vinylListing = input.toEntity();
 
         //Run the same validation annotations used by the form and the REST service
+        List<String> errors = new ArrayList<>();
         Set<ConstraintViolation<VinylListing>> violations = _validator.validate(vinylListing);
-        if (!violations.isEmpty()) {
-            List<String> errors = new ArrayList<>();
-            for (ConstraintViolation<VinylListing> violation : violations) {
-                errors.add(violation.getPropertyPath() + ": " + violation.getMessage());
-            }
+        for (ConstraintViolation<VinylListing> violation : violations) {
+            errors.add(violation.getPropertyPath() + ": " + violation.getMessage());
+        }
+
+        //Business rules that Spring validation can't check
+        for (String error : VinylListingValidationBO.validate(vinylListing)) {
+            errors.add("releaseYear: " + error);
+        }
+
+        if (!errors.isEmpty()) {
             throw new IllegalArgumentException(String.join(", ", errors));
         }
 
