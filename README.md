@@ -88,8 +88,8 @@ Example:  A sealed, white, twelve-inch record = 10.00 x 2.00 x 2.00 x 4.00 = 160
 **Use Case:** Lets staff add, view, update and delete vinyl listings.  The price is calculated automatically every time a listing is saved.
 
 **Navigation:**
-* Vinyl Listings > View Listings  (/vinyllisting)
-* Vinyl Listings > Add Listing  (/vinyllisting/add)
+* View Listings  (/vinyllisting)
+* Add Listing  (/vinyllisting/add)
 * Edit and Delete buttons are on each row of the list  (/vinyllisting/edit/{id} and /vinyllisting/delete/{id})
 
 **Processing:**
@@ -103,7 +103,7 @@ Example:  A sealed, white, twelve-inch record = 10.00 x 2.00 x 2.00 x 4.00 = 160
 **Validation (add and update):**
 * Record Name:  required, maximum 100 characters
 * Seller Name:  required, maximum 50 characters
-* Release Year:  required, between 1948 and 2026
+* Release Year:  required, 1948 or later, and not after the current year (see Sprint 5)
 * Genre:  required, must be Country, Pop, Rock, Jazz or Electronic
 * Colour:  required, must be Black, Red or White
 * Size:  required, must be Seven-inch, Ten-inch or Twelve-inch
@@ -135,7 +135,7 @@ Delete:
 Validation:
 * Submit the Add form with every field empty - error messages are shown for Record Name, Seller Name, Release Year, Genre, Colour and Size, and nothing is saved
 * Enter only spaces for Record Name - "Record name is required"
-* Enter 2099 for Release Year - "Release year cannot be in the future"
+* Enter 2099 for Release Year - "Release year cannot be after 2026"
 * Enter 1900 for Release Year - "Release year must be 1948 or later"
 * Edit a listing, clear the Seller Name and submit - the error is shown and the page still says Edit Vinyl Listing; fix it and submit - the listing is updated (not duplicated)
 
@@ -184,7 +184,7 @@ Before testing, run createDatabase.sql to load the 8 sample listings.
 
 ## Assignment 4 - External API ##
 
-* Other > Album Lookup searches for albums using the iTunes Search API (no key is needed).
+* Album Lookup (/album). Lookup searches for albums using the iTunes Search API (no key is needed).
 * API:  iTunes Search API (https://itunes.apple.com/search?entity=album&country=CA&limit=10&term=kind+of+blue)
 * The JSON results are converted to Album objects in AlbumController and shown in a table.
 
@@ -194,3 +194,43 @@ Before testing, run createDatabase.sql to load the 8 sample listings.
 * Search for zzqqxxyyvvkk - "No albums found."
 * Leave the search blank - "Please enter an album or artist"
 * Turn off the internet and search - "The album service is not available. Please try again later."
+
+
+## Sprint 5 - Search, Business Validation and Formatting ##
+
+**Search**
+* View Listings has a search box above the table  (/vinyllisting/search?searchText=...)
+* Finds listings where the record name or the seller name contains the text (not case sensitive)
+* Uses a Spring Data JPA derived query:  findByRecordNameContainingOrSellerNameContaining()
+* Show all returns to the full list
+
+**Business validation** (rules Spring validation annotations can't check)
+* Release year cannot be after the current year.  This is worked out from today's date, so it doesn't need to be updated each year.
+* Seven-inch records cannot have a release year before 1949, the year the format was first sold.  This checks two fields together.
+* The rules are in VinylListingValidationBO and are used by the add/edit form, the REST service and GraphQL.
+* On the form, the message is shown under Release Year and nothing is saved.  REST returns 400 and GraphQL returns BAD_REQUEST with the message.
+
+**Formatting**
+* The list table fits the page and keeps the Edit and Delete buttons side by side
+* The add/edit form lines up the labels and fields, and shows each error message under its field
+* The menu shows every page at once, the home page has a card for each page, and the genre chart has its own page
+
+**Unit tests**
+* VinylListingValidationBOTest has 3 tests:  a future year, a seven-inch record from 1948, and a valid listing
+* VinylListingBOTest (5 price calculation tests) and VinylListingServiceTest (4 REST tests) still pass
+
+**Test data:**
+
+Before testing, run createDatabase.sql to load the 8 sample listings.
+
+Search:
+* "blue" - Kind of Blue and Blue Train
+* "CRATE" - Kind of Blue, Back in Black and Blue Train (seller Crate Diggers PEI, capitals don't matter)
+* "zzz" - "No vinyl listings found."
+* Show all - all 8 listings
+
+Business validation:
+* Add a listing with release year 2027 - "Release year cannot be after 2026"
+* Add a Seven-inch listing with release year 1948 - "Seven-inch records were not made before 1949"
+* Add a Seven-inch listing with release year 1960 - saved
+* POST a listing with release year 2027 to /api/VinylListingService/v1/listings - 400 with the release year message
