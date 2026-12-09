@@ -31,7 +31,7 @@ public class VinylListing {
 
     @NotNull(message = "Release year is required")
     @Min(value = 1948, message = "Release year must be 1948 or later")
-    @Max(value = 2026, message = "Release year cannot be in the future")
+
     @Column(name = "releaseYear", nullable = false)
     private Integer releaseYear;
 

@@ -1,25 +1,27 @@
 package ca.hccis.squash.controllers;
 
+import ca.hccis.squash.bo.VinylListingBO;
+import ca.hccis.squash.bo.VinylListingValidationBO;
 import ca.hccis.squash.jpa.entity.VinylListing;
 import ca.hccis.squash.repositories.VinylListingRepository;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.servlet.mvc.support.RedirectAttributes;
-import ca.hccis.squash.bo.VinylListingBO;
 import ca.hccis.squash.util.CisUtility;
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.util.List;
 import java.util.Optional;
 
 /**
- * Controller for the vinyl listing CRUD pages.
+ * Controller for the vinyl listing pages: list, search, add, edit and delete.
  *
  * @author Misha
  * @since 20261113
@@ -32,7 +34,6 @@ public class VinylListingController {
 
     private final VinylListingRepository _vinylListingRepository;
 
-    @Autowired
     public VinylListingController(VinylListingRepository vinylListingRepository) {
         _vinylListingRepository = vinylListingRepository;
     }
@@ -40,7 +41,7 @@ public class VinylListingController {
     /**
      * Show the list of all vinyl listings.
      *
-     * @param model
+     * @param model used to pass the listings to the page
      * @return view for the vinyl listing list
      * @author Misha
      * @since 20261113
@@ -52,6 +53,30 @@ public class VinylListingController {
         model.addAttribute("listings", listings);
         return "vinyllisting/list";
     }
+
+    /**
+     * Search the listings by record name or seller name.
+     *
+     * @param model      used to pass the results to the page
+     * @param searchText full or partial record or seller name
+     * @return view for the vinyl listing list
+     * @author Misha
+     * @since 20261209
+     */
+    @RequestMapping("/search")
+    public String search(Model model, @RequestParam(defaultValue = "") String searchText) {
+        String text = searchText.trim();
+
+        //The same text is checked against both the record name and the seller name
+        List<VinylListing> listings =
+                _vinylListingRepository.findByRecordNameContainingOrSellerNameContaining(text, text);
+        logger.info("Searched listings for: " + text + ", found " + listings.size());
+
+        model.addAttribute("listings", listings);
+        model.addAttribute("searchText", text);
+        return "vinyllisting/list";
+    }
+
     /**
      * Delete a vinyl listing and return to the list.
      *
@@ -81,10 +106,11 @@ public class VinylListingController {
 
         return "redirect:/vinyllisting";
     }
+
     /**
      * Show an empty form to add a new vinyl listing.
      *
-     * @param model
+     * @param model used to pass the new listing to the form
      * @return view for the add/edit form
      * @author Misha
      * @since 20261120
@@ -96,11 +122,12 @@ public class VinylListingController {
         model.addAttribute("vinylListing", vinylListing);
         return "vinyllisting/add";
     }
+
     /**
      * Load an existing vinyl listing into the add/edit form.
      *
      * @param id                 ID of the listing to edit (from the URL)
-     * @param model
+     * @param model              used to pass the listing to the form
      * @param redirectAttributes used to pass a message to the list page
      * @return view for the add/edit form, or the list if not found
      * @author Misha
@@ -118,9 +145,11 @@ public class VinylListingController {
         redirectAttributes.addFlashAttribute("messageError", "Listing " + id + " was not found");
         return "redirect:/vinyllisting";
     }
+
     /**
-     * Process the add/edit form. Validates the input, calculates the price,
-     * sets the created date for new listings and saves using Spring Data JPA.
+     * Process the add/edit form. Validates the input (Spring validation and
+     * business rules), calculates the price, sets the created date for new
+     * listings and saves using Spring Data JPA.
      *
      * @param vinylListing       the listing from the form
      * @param bindingResult      validation results for the listing
@@ -133,6 +162,11 @@ public class VinylListingController {
     public String submit(@Valid @ModelAttribute("vinylListing") VinylListing vinylListing,
                          BindingResult bindingResult,
                          RedirectAttributes redirectAttributes) {
+
+        //Business rules that Spring validation can't check
+        for (String error : VinylListingValidationBO.validate(vinylListing)) {
+            bindingResult.rejectValue("releaseYear", "business.releaseYear", error);
+        }
 
         //If validation failed, show the form again with the error messages
         if (bindingResult.hasErrors()) {

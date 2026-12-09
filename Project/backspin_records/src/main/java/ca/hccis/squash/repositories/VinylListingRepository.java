@@ -17,4 +17,7 @@ import java.util.List;
 public interface VinylListingRepository extends CrudRepository<VinylListing, Integer>
 {
     List<VinylListing> findBySellerNameContaining(String sellerName);
+
+
+    List<VinylListing> findByRecordNameContainingOrSellerNameContaining(String recordName, String sellerName);
 }
