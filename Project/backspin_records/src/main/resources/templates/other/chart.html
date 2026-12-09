@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="fragments/head :: head">
+    <title id="pageTitle">Genre Chart</title>
+</head>
+<body>
+<nav th:replace="fragments/navHeader :: navbar"></nav>
+<div class="container has-text-centered">
+    <h2 class="title is-2">Listings by Genre</h2>
+    <p>The number of vinyl listings in each genre.</p>
+
+    <!-- Chart of the number of listings in each genre -->
+    <div style="width:600px;height:350px;margin:24px auto;">
+        <canvas id="genreChart"></canvas>
+    </div>
+</div>
+
+<script th:inline="javascript">
+    const listings = [[${listings}]];
+
+    //Count the listings in each genre
+    const countByGenre = listings.reduce((counts, item) => {
+        counts[item.vinylGenre] = (counts[item.vinylGenre] || 0) + 1;
+        return counts;
+    }, {});
+
+    new Chart(document.getElementById('genreChart'), {
+        type: 'bar',
+        data: {
+            labels: Object.keys(countByGenre),
+            datasets: [{
+                label: 'Listings by genre',
+                data: Object.values(countByGenre),
+                backgroundColor: '#A37774',
+                borderColor: '#484A47',
+                borderWidth: 1
+            }]
+        },
+        options: {
+            maintainAspectRatio: false,
+            scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
+        }
+    });
+</script>
+<footer th:replace="fragments/footer :: footer"></footer>
+</body>
+</html>

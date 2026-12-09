@@ -6,7 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 /**
- * Controller for the home and about pages.
+ * Controller for the home, chart and about pages
  *
  * @author BJM (original), modified by Misha
  * @since 20220624
@@ -21,17 +21,29 @@ public class BaseController {
     }
 
     /**
-     * Show the home page with a chart of the current listings.
+     * Show the home page.
      *
-     * @param model used to pass the listings to the page
      * @return view for the home page
-     * @author Misha
-     * @since 20261207
+     * @author BJM (original), modified by Misha
+     * @since 20220624
      */
     @RequestMapping("/")
-    public String home(Model model) {
-        model.addAttribute("listings", _vinylListingRepository.findAll());
+    public String home() {
         return "index";
+    }
+
+    /**
+     * Show a chart of the number of listings in each genre.
+     *
+     * @param model used to pass the listings to the page
+     * @return view for the genre chart
+     * @author Misha
+     * @since 20261209
+     */
+    @RequestMapping("/chart")
+    public String chart(Model model) {
+        model.addAttribute("listings", _vinylListingRepository.findAll());
+        return "other/chart";
     }
 
     /**
