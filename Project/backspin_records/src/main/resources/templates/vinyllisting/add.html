@@ -11,7 +11,7 @@
   <h2 class="title is-2" th:if="${vinylListing.id == null}" th:text="#{label.vinyl.add}">Add Vinyl Listing</h2>
   <h2 class="title is-2" th:if="${vinylListing.id != null}" th:text="#{label.vinyl.edit}">Edit Vinyl Listing</h2>
 
-  <form th:action="@{/vinyllisting/submit}" th:object="${vinylListing}" method="post" class="wbb"
+  <form th:action="@{/vinyllisting/submit}" th:object="${vinylListing}" method="post" class="wbb listing-form"
         style="display:inline-block;text-align:left!important">
 
     <!-- Hidden fields: keep the id (so save updates) and the original created date -->
@@ -73,8 +73,10 @@
 
     <div>
       <label>Condition:</label>
-      <input type="radio" th:field="*{vinylIsSealed}" value="true"/> Sealed (new)
-      <input type="radio" th:field="*{vinylIsSealed}" value="false"/> Used
+      <span>
+        <input type="radio" th:field="*{vinylIsSealed}" value="true"/> Sealed (new)
+        <input type="radio" th:field="*{vinylIsSealed}" value="false"/> Used
+      </span>
     </div>
     <p class="cd" th:if="${#fields.hasErrors('vinylIsSealed')}" th:errors="*{vinylIsSealed}"></p>
 

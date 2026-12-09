@@ -387,3 +387,68 @@ Arrange invoice list tittle and add button
     box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
     text-decoration: none;
 }
+
+/*Vinyl listings table*/
+#theData {
+    display: table !important;
+    width: 100% !important;
+    background-color: #fff;
+}
+
+#theData th,
+#theData td {
+    padding: 8px !important;
+    vertical-align: middle;
+}
+
+/*Keep short values on one line, let the record and seller names wrap*/
+#theData td {
+    white-space: nowrap;
+}
+
+#theData td:nth-child(2),
+#theData td:nth-child(3) {
+    white-space: normal;
+}
+
+/*Edit and delete icons side by side*/
+#theData .btn-group {
+    display: flex;
+    gap: 4px;
+}
+
+/*Search form above the listings table*/
+.search-form {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.search-form input {
+    width: 240px;
+    padding: 4px 8px;
+}
+
+.search-form button {
+    margin: 0 8px !important;
+}
+
+/*Add/edit listing form: labels in one column, fields in the other*/
+.listing-form > div {
+    display: grid;
+    grid-template-columns: 130px 240px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.listing-form input[type="text"],
+.listing-form input[type="number"],
+.listing-form select {
+    width: 100%;
+    padding: 4px 6px;
+}
+
+.listing-form .cd {
+    margin: -6px 0 10px 130px;
+    max-width: 240px;
+    white-space: normal;
+}
