@@ -340,4 +340,50 @@ Arrange invoice list tittle and add button
 .tableStyles th:last-child,
 .tableStyles td:last-child {
     padding-right: 10px;
+
+}
+
+/*Home page cards (same pages as the menu)*/
+.home-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 32px auto;
+    padding: 0 16px;
+}
+
+.home-card {
+    display: block;
+    padding: 24px 16px;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    text-align: center;
+    color: var(--main-color-dark) !important;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+/*Font Awesome replaces each <i> with an <svg>, so style the svg*/
+.home-card svg {
+    font-size: 2.5rem;
+    color: var(--main-color-primary);
+    margin-bottom: 12px;
+}
+
+.home-card h3 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.home-card p {
+    font-size: 0.95rem;
+    color: var(--main-color-neutral) !important;
+}
+
+.home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
 }

@@ -8,7 +8,40 @@
 <div class="container has-text-centered">
     <h2 class="title is-2">Welcome to Backspin Records</h2>
     <p>A marketplace for new and used vinyl records.</p>
-    <p><a th:href="@{/vinyllisting}">View listings</a> | <a th:href="@{/vinyllisting/add}">Add a listing</a></p>
+
+    <!-- Cards for the same pages as the menu -->
+    <div class="home-cards">
+        <a th:href="@{/vinyllisting}" class="home-card">
+            <i class="fas fa-list"></i>
+            <h3>View Listings</h3>
+            <p>Browse, edit and delete the records for sale.</p>
+        </a>
+        <a th:href="@{/vinyllisting/add}" class="home-card">
+            <i class="fas fa-plus-circle"></i>
+            <h3>Add Listing</h3>
+            <p>List a new or used record. The price is calculated for you.</p>
+        </a>
+        <a th:href="@{/report/vinyl/seller}" class="home-card">
+            <i class="fas fa-file-alt"></i>
+            <h3>Seller Report</h3>
+            <p>Find every listing from one seller.</p>
+        </a>
+        <a th:href="@{/chart}" class="home-card">
+            <i class="fas fa-chart-bar"></i>
+            <h3>Genre Chart</h3>
+            <p>See how many listings are in each genre.</p>
+        </a>
+        <a th:href="@{/album}" class="home-card">
+            <i class="fas fa-search"></i>
+            <h3>Album Lookup</h3>
+            <p>Look up album details from iTunes.</p>
+        </a>
+        <a th:href="@{/about}" class="home-card">
+            <i class="fas fa-info-circle"></i>
+            <h3>About</h3>
+            <p>Meet the Backspin Records team.</p>
+        </a>
+    </div>
 </div>
 <footer th:replace="fragments/footer :: footer"></footer>
 </body>
