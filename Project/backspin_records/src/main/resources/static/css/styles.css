@@ -6,13 +6,13 @@ html{
 
 :root {
     /*Variable for team color*/
-    /*Backspin Records: Melon, Old Rose, Outer Space, Salmon, Payne's Gray*/
-    --main-color-light: #E0AC9D;
-    --main-color-primary: #A37774;
-    --main-color-dark: #484A47;
+    /*Backspin Records: Midnight Spin - Ghost White, Steel Blue, Midnight Navy, Burnt Orange, Slate Gray*/
+    --main-color-light: #EEF1F6;
+    --main-color-primary: #3A6EA5;
+    --main-color-dark: #141B2D;
     --main-color-text: #ffffff;
-    --main-color-bright: #E88873;
-    --main-color-neutral: #5C6D70;
+    --main-color-bright: #D2602A;
+    --main-color-neutral: #4F5B6E;
 
 }
 

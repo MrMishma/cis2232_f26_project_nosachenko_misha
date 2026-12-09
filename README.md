@@ -14,11 +14,11 @@ Backspin Records is a marketplace for vinyl, where collectors and artists can li
 
 ## Color ##
 
-Main Color:  Old Rose (#A37774)	<br/>
-Secondary Color:  Salmon (#E88873)	<br/>
-Accent Color:  Melon (#E0AC9D)	<br/>
-Dark Color:  Outer Space (#484A47)	<br/>
-Neutral Color:  Payne's Gray (#5C6D70)	<br/>
+Main Color:  Steel Blue (#3A6EA5)	<br/>
+Secondary Color:  Burnt Orange (#D2602A)	<br/>
+Accent Color:  Ghost White (#EEF1F6)	<br/>
+Dark Color:  Midnight Navy (#141B2D)	<br/>
+Neutral Color:  Slate Gray (#4F5B6E)	<br/>
 
 ## Required Fields ##
 
