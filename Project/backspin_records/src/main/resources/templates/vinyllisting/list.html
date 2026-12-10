@@ -5,7 +5,7 @@
 </head>
 <body>
 <nav th:replace="fragments/navHeader :: navbar"></nav>
-<div class="container my-4">
+<div class="container my-4 listings-page">
     <h2 class="mb-3 text-center title">Vinyl Listings</h2>
 
     <!-- Messages from the controller (used by delete later) -->
@@ -48,7 +48,7 @@
                 <td th:text="${current.recordSize}"></td>
                 <td th:text="${current.vinylIsSealed} ? 'Sealed' : 'Used'"></td>
                 <td th:text="'$' + ${#numbers.formatDecimal(current.vinylPrice, 1, 2)}"></td>
-                <td th:text="${current.createdDateTime}"></td>
+                <td th:text="${#strings.substring(current.createdDateTime, 0, 10)}"></td>
                 <td class="text-center">
                     <div class="btn-group" role="group">
                         <a th:href="@{/vinyllisting/edit/{id}(id=${current.id})}"

@@ -388,17 +388,28 @@ Arrange invoice list tittle and add button
     text-decoration: none;
 }
 
+/*Give the listings page more width than the other pages*/
+.listings-page {
+    max-width: 1320px !important;
+    width: 95%;
+}
+
 /*Vinyl listings table*/
 #theData {
     display: table !important;
     width: 100% !important;
     background-color: #fff;
 }
-
 #theData th,
 #theData td {
-    padding: 8px !important;
+    padding: 12px 10px !important;
     vertical-align: middle;
+}
+
+/*Headers on one line, with room on the right for the sort arrows*/
+#theData th {
+    white-space: nowrap;
+    padding-right: 24px !important;
 }
 
 /*Keep short values on one line, let the record and seller names wrap*/
@@ -409,6 +420,17 @@ Arrange invoice list tittle and add button
 #theData td:nth-child(2),
 #theData td:nth-child(3) {
     white-space: normal;
+    min-width: 140px;
+}
+
+/*Options can't be sorted, so hide its arrow and ignore clicks*/
+#theData th:last-child {
+    padding-right: 10px !important;
+    pointer-events: none;
+}
+
+#theData th:last-child:after {
+    display: none;
 }
 
 /*Edit and delete icons side by side*/
